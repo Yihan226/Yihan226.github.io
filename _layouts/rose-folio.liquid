@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="{{ site.lang | default: 'en' }}">
+  <head>
+    {% include metadata.liquid %}
+    <meta name="color-scheme" content="light dark">
+    <link rel="canonical" href="{{ page.url | replace: 'index.html', '' | absolute_url }}">
+    {% if site.icon != blank %}
+      {% if site.icon.size <= 4 %}
+        <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E{{ site.icon }}%3C/text%3E%3C/svg%3E">
+      {% else %}
+        <link rel="icon" href="{{ site.icon | prepend: '/assets/img/' | relative_url }}">
+      {% endif %}
+    {% endif %}
+    <link rel="stylesheet" href="{{ '/assets/rose-folio/rose-folio.css' | relative_url | bust_file_cache }}">
+    <script defer src="{{ '/assets/rose-folio/rose-folio.js' | relative_url | bust_file_cache }}"></script>
+  </head>
+  <body>
+    <div class="site" id="home">
+      <header class="site-nav">
+        <div class="nav-inner">
+          <a class="monogram" href="#home" aria-label="{{ site.first_name }} {{ site.last_name }}, homepage">
+            <span aria-hidden="true">{{ site.first_name | slice: 0 | downcase }}{{ site.last_name | slice: 0 | downcase }}</span>
+          </a>
+          <nav aria-label="Site navigation">
+            <a class="here" href="#home" aria-current="page">{{ page.title }}</a>
+            {% assign nav_pages = site.pages | sort: 'nav_order' %}
+            {% for link_page in nav_pages %}
+              {% if link_page.nav and link_page.autogen == null %}
+                {% if link_page.dropdown %}
+                  {% for child in link_page.children %}
+                    {% unless child.title == 'divider' %}
+                      <a href="{{ child.permalink | relative_url }}">{{ child.title }}</a>
+                    {% endunless %}
+                  {% endfor %}
+                {% else %}
+                  {% assign nav_url = link_page.permalink | default: link_page.url %}
+                  <a href="{{ nav_url | relative_url }}">{{ link_page.title }}</a>
+                {% endif %}
+              {% endif %}
+            {% endfor %}
+            <div class="nav-actions">
+              <button type="button" class="search-button" data-open-search title="Search" aria-label="Search"><span class="glass" aria-hidden="true"></span><kbd>ctrl k</kbd></button>
+              <button type="button" class="mode-button" data-mode title="Change theme" aria-label="Change theme" aria-pressed="false"><span class="sun" aria-hidden="true">☼</span></button>
+            </div>
+          </nav>
+        </div>
+      </header>
+
+      <main id="main-content">
+        <div class="cover">
+          <div class="cover-inner shell">
+            <div class="identity">
+              <header class="intro">
+                <h1><span>{{ site.first_name }}</span> <em>{{ site.last_name }}</em></h1>
+                <p class="motto" lang="la">{{ page.subtitle }}</p>
+              </header>
+              {% if page.profile %}
+                <figure class="profile">
+                  {% if page.profile.image %}
+                    {% assign profile_src = page.profile.image | prepend: '/assets/img/' %}
+                    {% assign image_ext = profile_src | split: '.' | last | prepend: '.' %}
+                    <div class="photo-wrap">
+                      <picture>
+                        {% if site.imagemagick.enabled and site.imagemagick.input_formats contains image_ext %}
+                          {% assign image_stem = profile_src | remove: image_ext | relative_url %}
+                          <source type="image/webp" sizes="240px" srcset="{% for width in site.imagemagick.widths %}{{ image_stem }}-{{ width }}.webp {{ width }}w{% unless forloop.last %}, {% endunless %}{% endfor %}">
+                        {% endif %}
+                        <img class="portrait" width="800" height="1200" src="{{ profile_src | relative_url }}" alt="{{ site.first_name }} {{ site.last_name }}">
+                      </picture>
+                    </div>
+                  {% endif %}
+                  {% if page.profile.more_info %}
+                    <figcaption>{{ page.profile.more_info | replace: '<p>', '<span>' | replace: '</p>', '</span>' }}</figcaption>
+                  {% endif %}
+                </figure>
+              {% endif %}
+            </div>
+            <article class="bio" id="bio" aria-label="Biography">{{ content }}</article>
+          </div>
+        </div>
+
+        <div class="issue-body shell">
+          <aside class="blog-note" aria-labelledby="blog-title">
+            <a class="blog-link" href="{{ '/controllable-molecular-generation/' | relative_url }}" target="_blank" rel="noopener noreferrer"
+               aria-labelledby="blog-title blog-action" aria-describedby="blog-summary">
+              <span class="blog-bookmark" aria-hidden="true"></span>
+              <div class="blog-copy">
+                <strong class="blog-title" id="blog-title">Controllable Molecular <em>Generation</em></strong>
+                <p class="blog-summary" id="blog-summary">Explore CoMole and GraphFDM with an interactive demo and two short films.</p>
+              </div>
+              <span class="blog-cta" id="blog-action">Read the blog</span>
+              <span class="blog-tracks" aria-hidden="true"><span class="paw-dollar"></span><span class="paw-million"></span></span>
+            </a>
+          </aside>
+
+          <div class="columns">
+            {% if page.announcements.enabled %}
+              <section class="news" id="news">
+                <h2><a href="{{ '/news/' | relative_url }}">news</a></h2>
+                <div class="news-window" role="region" tabindex="0" aria-label="Latest news, scroll for earlier updates">
+                  <ol>
+                    {% assign updates = site.news | sort: 'date' | reverse %}
+                    {% assign news_limit = page.announcements.limit | default: updates.size %}
+                    {% for item in updates limit: news_limit %}
+                      <li class="news-row" id="news-{{ forloop.index }}">
+                        <time datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: '%b %d, %Y' }}</time>
+                        <div>
+                          {% if item.inline %}
+                            {{ item.content | remove: '<p>' | remove: '</p>' | emojify }}
+                          {% else %}
+                            <a href="{{ item.url | relative_url }}">{{ item.title }}</a>
+                          {% endif %}
+                        </div>
+                      </li>
+                    {% endfor %}
+                  </ol>
+                </div>
+                <figure class="cat-endpiece">
+                  <div class="cat-plate">
+                    <img class="cats-illustration" width="1100" height="501" loading="lazy"
+                         src="{{ '/assets/rose-folio/art/dollar-million-watercolor.webp' | relative_url }}"
+                         alt="Watercolor of Dollar, a blue-and-white British Shorthair boy, sitting alongside Million, a round silver-point girl, among rose sprigs.">
+                  </div>
+                  <figcaption>
+                    <a href="{{ '/projects/1_project/' | relative_url }}" target="_blank" rel="noopener noreferrer" aria-label="Dollar’s photo album">Dollar</a>
+                    <a href="{{ '/projects/2_project/' | relative_url }}" target="_blank" rel="noopener noreferrer" aria-label="Million’s photo album">Million</a>
+                  </figcaption>
+                </figure>
+              </section>
+            {% endif %}
+            {% if page.selected_papers %}
+              <section class="pubs" id="selected-publications">
+                <h2><a href="{{ '/publications/' | relative_url }}">selected publications</a></h2>
+                <div class="papers">
+                  {% bibliography --group_by none --template rose-paper --query @*[selected=true]* %}
+                </div>
+              </section>
+            {% endif %}
+          </div>
+        </div>
+      </main>
+
+      <footer>
+        <div class="footer-inner">
+          {% if page.social %}
+            <div class="contacts">{% include social.liquid %}</div>
+            <p class="contact-note">{{ site.contact_note }}</p>
+          {% endif %}
+          <p class="copyright">
+            © Copyright {{ site.time | date: '%Y' }} {{ site.first_name }} {{ site.last_name }}. {{ site.footer_text }}
+            {% if site.impressum_path %}<a href="{{ site.impressum_path | relative_url }}">Impressum</a>.{% endif %}
+            {% if site.last_updated %}Last updated: {{ site.time | date: '%B %d, %Y' }}.{% endif %}
+          </p>
+        </div>
+      </footer>
+      <dialog class="search-dialog" aria-label="Search this homepage">
+        <div class="dialog-header"><label for="search-input">Search</label><button type="button" class="close" aria-label="Close">×</button></div>
+        <input type="search" id="search-input" autocomplete="off" placeholder="Search this homepage">
+        <div class="search-results" aria-live="polite"></div>
+      </dialog>
+      <dialog class="image-dialog" aria-label="Publication figure">
+        <button type="button" class="close" aria-label="Close">×</button><img alt=""><p></p>
+      </dialog>
+    </div>
+  </body>
+</html>

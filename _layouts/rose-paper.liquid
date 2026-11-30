@@ -1,0 +1,82 @@
+---
+---
+{% assign paper_url = entry.url %}
+{% if paper_url == blank %}
+  {% if entry.doi %}
+    {% assign paper_url = entry.doi | prepend: 'https://doi.org/' %}
+  {% elsif entry.arxiv %}
+    {% assign paper_url = entry.arxiv | prepend: 'https://arxiv.org/abs/' %}
+  {% elsif entry.journal contains 'arXiv:' %}
+    {% assign paper_url = entry.journal | split: 'arXiv:' | last | strip | prepend: 'https://arxiv.org/abs/' %}
+  {% else %}
+    {% assign paper_url = '/publications/' | relative_url | append: '#' | append: entry.key %}
+  {% endif %}
+{% endif %}
+<article id="{{ entry.key | escape }}" class="paper{% unless entry.preview %} paper-without-figure{% endunless %}">
+  {% if entry.preview %}
+    {% assign figure_src = entry.preview %}
+    {% assign use_srcset = false %}
+    {% unless figure_src contains '://' %}
+      {% assign figure_src = figure_src | prepend: '/assets/img/publication_preview/' | relative_url %}
+      {% assign image_ext = entry.preview | split: '.' | last | prepend: '.' %}
+      {% if site.imagemagick.enabled and site.imagemagick.input_formats contains image_ext %}
+        {% assign use_srcset = true %}
+        {% assign image_stem = figure_src | remove: image_ext %}
+      {% endif %}
+    {% endunless %}
+    <button type="button" class="paper-figure" aria-label="Enlarge figure for {{ entry.title | strip_html | escape }}">
+      <picture>
+        {% if use_srcset %}
+          <source type="image/webp" sizes="110px" srcset="{% for width in site.imagemagick.widths %}{{ image_stem }}-{{ width }}.webp {{ width }}w{% unless forloop.last %}, {% endunless %}{% endfor %}">
+        {% endif %}
+        <img loading="lazy" src="{{ figure_src | escape }}" alt="{{ entry.title | strip_html | escape }}">
+      </picture>
+    </button>
+  {% endif %}
+  <div class="paper-info">
+    {% if entry.abbr %}<span class="venue">{{ entry.abbr }}</span>{% endif %}
+    <h3><a href="{{ paper_url | escape }}" target="_blank" rel="noopener noreferrer">{{ entry.title }}</a></h3>
+    <div class="authors">
+      {%- assign authors = entry.author_array -%}
+      {%- assign shown = site.max_author_limit | default: authors.size | at_most: authors.size -%}
+      {%- assign remaining = authors.size | minus: shown -%}
+      {%- for author in authors limit: shown -%}
+        {%- unless forloop.first -%}
+          {%- if forloop.last and remaining == 0 -%}
+            {%- if shown > 2 -%}, and {% else %} and {% endif -%}
+          {%- else -%}, {% endif -%}
+        {%- endunless -%}
+        {%- assign last_name = author.last | regex_replace: '[*∗†‡§¶‖&^]', '' -%}
+        {%- assign surname_key = last_name | downcase | remove_accents -%}
+        {%- assign coauthor_url = nil -%}
+        {%- for person in site.data.coauthors[surname_key] -%}
+          {%- if person.firstname contains author.first -%}
+            {%- assign coauthor_url = person.url -%}
+            {%- break -%}
+          {%- endif -%}
+        {%- endfor -%}
+        {%- capture name -%}{{ author.first }} {{ author.last }}{%- endcapture -%}
+        {%- if site.scholar.last_name contains last_name and site.scholar.first_name contains author.first -%}
+          <em>{{ name }}</em>
+        {%- elsif coauthor_url -%}
+          <a href="{{ coauthor_url | escape }}">{{ name }}</a>
+        {%- else -%}
+          {{ name }}
+        {%- endif -%}
+      {%- endfor -%}
+      {%- if remaining > 0 -%}
+        {%- capture short_label -%}{{ remaining }} more author{% if remaining > 1 %}s{% endif %}{%- endcapture -%}
+        {%- capture full_names -%}
+          {%- for author in authors offset: shown -%}
+            {{ author.first }} {{ author.last }}{% unless forloop.last %}, {% endunless %}
+          {%- endfor -%}
+        {%- endcapture -%}
+        , and <button class="more-authors" type="button" aria-expanded="false" data-short="{{ short_label | escape }}" data-full="{{ full_names | strip | escape }}">{{ short_label }}</button>
+      {%- endif -%}
+    </div>
+    <div class="journal">
+      {%- if entry.journal -%}<em>{{ entry.journal }}</em>, {% elsif entry.booktitle -%}<em>In {{ entry.booktitle }}</em>, {% endif -%}
+      {{ entry.year }}
+    </div>
+  </div>
+</article>

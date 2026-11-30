@@ -1,8 +1,8 @@
 ---
-layout: about
+layout: rose-folio
 title: about
 permalink: /
-subtitle: <a href='#'>Quoniam apud te fons vitae in lumine tuo videbimus lumen;
+subtitle: <a href='#home'>Quoniam apud te fons vitae in lumine tuo videbimus lumen;</a>
 
 profile:
   align: right
