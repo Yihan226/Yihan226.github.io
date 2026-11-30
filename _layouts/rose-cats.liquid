@@ -1,0 +1,51 @@
+---
+layout: rose-section
+---
+<section id="cats" class="cats-view" aria-labelledby="cats-title">
+  <div class="section-shell album">
+    <header class="masthead cat-mast">
+      <h1 id="cats-title">Cats</h1>
+      {% if page.description %}<p>{{ page.description }}</p>{% endif %}
+      <div class="album-ornament" aria-hidden="true"><i></i><span class="rose-cut"></span><i></i></div>
+    </header>
+    {{ content }}
+    <div class="album-spread" id="cat">
+      <div class="album-grid">
+        {% assign albums = site.projects | sort: 'importance' %}
+        {% assign displayed = 0 %}
+        {% for project in albums %}
+          {% if site.enable_project_categories and page.display_categories %}
+            {% unless page.display_categories contains project.category %}{% continue %}{% endunless %}
+          {% endif %}
+          {% assign title = project.title %}
+          {% assign words = title | split: ' ' %}
+          {% assign mark = words | last %}
+          {% if mark == '💲' or mark == '🎀' %}
+            {% assign name = title | remove: mark | strip %}
+          {% else %}
+            {% assign name = title %}{% assign mark = '' %}
+          {% endif %}
+          {% assign displayed = displayed | plus: 1 %}
+          {% assign tint = displayed | modulo: 2 %}
+          {% assign album_url = project.redirect | default: project.url %}
+          {% unless album_url contains '://' %}{% assign album_url = album_url | relative_url %}{% endunless %}
+          <a class="cat-card {% if tint == 1 %}dollar{% else %}million{% endif %}" id="cat-{{ name | slugify }}" href="{{ album_url | escape }}" aria-label="Open {{ name | escape }}’s photo album">
+            {% if project.img %}
+              <span class="photo-print"><span class="washi" aria-hidden="true"></span>
+                <span class="photo-window">
+                  {% capture portrait_alt %}{{ name }}, {{ project.description }}{% endcapture %}
+                  {% include rose-picture.liquid src=project.img alt=portrait_alt sizes='(max-width: 590px) 82vw, (max-width: 1000px) 40vw, 388px' loading='eager' %}
+                </span><span class="photo-corner" aria-hidden="true"></span>
+              </span>
+            {% endif %}
+            <span class="cat-caption">
+              <span class="cat-name">{{ name }}{% if mark != '' %} <span class="cat-emoji">{{ mark }}</span>{% endif %}</span>
+              <span class="cat-breed">{{ project.description }}</span>
+              <span class="album-arrow">{% include rose-icon.liquid name='arrow' size=19 %}</span>
+            </span>
+          </a>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,106 @@
+---
+---
+{% assign paper_url = entry.url %}
+{% if paper_url == blank %}
+  {% if entry.doi %}{% assign paper_url = entry.doi | prepend: 'https://doi.org/' %}
+  {% elsif entry.arxiv %}{% assign paper_url = entry.arxiv | prepend: 'https://arxiv.org/abs/' %}
+  {% elsif entry.journal contains 'arXiv:' %}{% assign paper_url = entry.journal | split: 'arXiv:' | last | strip | prepend: 'https://arxiv.org/abs/' %}
+  {% endif %}
+{% endif %}
+{% assign figure_src = entry.preview %}
+{% if figure_src and site.enable_publication_thumbnails %}
+  {% unless figure_src contains '://' %}{% assign figure_src = figure_src | prepend: '/assets/img/publication_preview/' %}{% endunless %}
+{% else %}
+  {% assign figure_src = nil %}
+{% endif %}
+<article id="{{ entry.key | escape }}" class="paper-row{% unless figure_src %} without-figure{% endunless %}" data-key="{{ entry.preview | split: '.' | first | escape }}" data-year="{{ entry.year }}" tabindex="-1">
+  <div class="paper-copy">
+    {% if entry.abbr %}
+      <p class="venue">{% if site.data.venues[entry.abbr].url %}<a href="{{ site.data.venues[entry.abbr].url }}">{{ entry.abbr }}</a>{% else %}{{ entry.abbr }}{% endif %}</p>
+    {% endif %}
+    <h3>{% if paper_url %}<a href="{{ paper_url | escape }}" target="_blank" rel="noopener">{{ entry.title }}</a>{% else %}{{ entry.title }}{% endif %}</h3>
+    <div class="authors">
+      {%- assign authors = entry.author_array -%}
+      {%- assign shown = site.max_author_limit | default: authors.size | at_most: authors.size -%}
+      {%- assign remaining = authors.size | minus: shown -%}
+      {%- for author in authors -%}
+        {%- if forloop.index0 == shown -%}<span class="author-tail" id="authors-{{ entry.key | escape }}">{%- endif -%}
+        {%- unless forloop.first -%}
+          {%- if forloop.last -%}{% if authors.size > 2 %}, and {% else %} and {% endif %}{%- else -%}, {% endif -%}
+        {%- endunless -%}
+        {%- assign surname = author.last | regex_replace: '[*∗†‡§¶‖&^]', '' -%}
+        {%- assign display_surname = author.last | regex_replace: '([*∗†‡§¶‖&^]+)', '<sup>\1</sup>' -%}
+        {%- assign surname_key = surname | downcase | remove_accents -%}
+        {%- assign coauthor_url = nil -%}
+        {%- for person in site.data.coauthors[surname_key] -%}
+          {%- if person.firstname contains author.first -%}{%- assign coauthor_url = person.url -%}{%- break -%}{%- endif -%}
+        {%- endfor -%}
+        {%- capture name -%}{{ author.first }} {{ display_surname }}{%- endcapture -%}
+        {%- if site.scholar.last_name contains surname and site.scholar.first_name contains author.first -%}<strong>{{ name }}</strong>
+        {%- elsif coauthor_url -%}<a href="{{ coauthor_url | escape }}">{{ name }}</a>
+        {%- else -%}{{ name }}{%- endif -%}
+        {%- if forloop.last and remaining > 0 -%}</span>{%- endif -%}
+      {%- endfor -%}
+      {% if remaining > 0 %}
+        <button class="author-switch" type="button" aria-expanded="true" aria-controls="authors-{{ entry.key | escape }}" hidden>{{ remaining }} more author{% if remaining > 1 %}s{% endif %}</button>
+      {% endif %}
+    </div>
+    <!-- Journal and date use the same formatting as the site's bibliography. -->
+    {% assign proceedings = 'inproceedings,incollection' | split: ',' %}
+    {% assign thesis = 'thesis,mastersthesis,phdthesis' | split: ',' %}
+    {% if entry.type == 'article' %}
+      {% capture entrytype %}<em>{{ entry.journal }}</em>{% endcapture %}
+    {% elsif proceedings contains entry.type %}
+      {% capture entrytype %}<em>In {{ entry.booktitle }}</em>{% endcapture %}
+    {% elsif thesis contains entry.type %}
+      {% capture entrytype %}<em>{{ entry.school }}</em>{% endcapture %}
+    {% else %}
+      {% capture entrytype %}{% endcapture %}
+    {% endif %}
+    {% if entry.month %}
+      {% capture entrymonth %}{{ " " }}{{ entry.month | capitalize }}{% endcapture %}
+    {% endif %}
+    {% if entry.year %}
+      {% capture entryyear %}{{ " " }}{{ entry.year }}{% endcapture %}
+    {% endif %}
+    {% if entry.location %}
+      {% capture entrytype %}{{ entrytype }}{{ ", " }}{{ entry.location }}{% endcapture %}
+    {% endif -%}
+    {% if entry.additional_info %}
+      {% capture entrytype %}{{ entrytype }}{{ entry.additional_info | markdownify | remove: '<p>' | remove: '</p>' }}{% endcapture %}
+    {% endif %}
+    {% capture hook_exists %}{% file_exists _includes/hook/bib.liquid %}{% endcapture %}
+    {% if hook_exists == 'true' %}
+      {% include hook/bib.liquid %}
+    {% endif %}
+    {% assign entrytype_text = entrytype | strip_html | strip %}
+    {% capture periodical %}{{ entrytype }}{% if entrytype_text != "" and entryyear != "" %}, {% endif %}{{ entrymonth }}{{ entryyear }}{% endcapture %}
+    <div class="reference">
+      <span>{{ periodical | strip_html | strip }}</span>
+      {% if entry.note %}<span>{{ entry.note }}</span>{% endif %}
+      {% if entry.doi %}<a class="doi" href="https://doi.org/{{ entry.doi }}" target="_blank" rel="noopener">DOI {% include rose-icon.liquid name='arrow' size=12 %}</a>{% endif %}
+      {% assign resources = 'arxiv,html,pdf,code,blog,video,website,poster,slides,supp' | split: ',' %}
+      {% for field in resources %}
+        {% assign dest = entry[field] %}
+        {% if dest and dest != blank %}
+          {% unless dest contains '://' %}
+            {% case field %}
+              {% when 'arxiv' %}{% assign dest = dest | prepend: 'https://arxiv.org/abs/' %}
+              {% when 'html' %}{% assign dest = dest | prepend: '/assets/html/' | relative_url %}
+              {% when 'pdf','poster','slides','supp' %}{% assign dest = dest | prepend: '/assets/pdf/' | relative_url %}
+            {% endcase %}
+          {% endunless %}
+          <a href="{{ dest | escape }}">{{ field | upcase }}</a>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+  {% if figure_src %}
+    {% assign original = figure_src %}{% unless original contains '://' %}{% assign original = original | relative_url %}{% endunless %}
+    {% capture figure_alt %}Figure for {{ entry.title | strip_html }}{% endcapture %}
+    <a class="figure" href="{{ original | escape }}" target="_blank" rel="noopener" aria-label="Enlarge figure for {{ entry.title | strip_html | escape }}">
+      {% include rose-picture.liquid src=figure_src alt=figure_alt sizes='(max-width: 590px) 22vw, (max-width: 1080px) 16vw, 180px' %}
+      <span class="expand-mark">{% include rose-icon.liquid name='expand' size=15 %}</span>
+    </a>
+  {% endif %}
+</article>

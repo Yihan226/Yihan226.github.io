@@ -1,0 +1,90 @@
+---
+layout: rose-section
+---
+{% assign general = site.data.cv | where: 'title', 'General Information' | first %}
+{% assign name_field = general.contents | where: 'name', 'Full Name' | first %}
+<section id="cv" class="cv-view" aria-labelledby="cv-title">
+  <div class="section-shell cv-layout">
+    <aside class="cv-aside">
+      <nav class="cv-index" aria-label="CV sections">
+        {% for entry in site.data.cv %}
+          {% assign anchor = entry.title | slugify | prepend: 'cv-' %}
+          {% if entry == general %}{% assign anchor = 'cv-general' %}{% endif %}
+          <a href="#{{ anchor }}">{{ entry.title }}</a>
+        {% endfor %}
+      </nav>
+      <button type="button" id="print-cv" class="print-button" hidden>{% include rose-icon.liquid name='print' size=16 %} Print CV</button>
+      {% if page.cv_pdf %}
+        {% assign pdf = page.cv_pdf %}
+        {% unless pdf contains '://' %}{% assign pdf = pdf | prepend: '/assets/pdf/' | relative_url %}{% endunless %}
+        <a class="text-link" href="{{ pdf | escape }}">PDF</a>
+      {% endif %}
+    </aside>
+    <article class="cv-sheet">
+      <span class="ribbon" aria-hidden="true"></span>
+      <header class="cv-general" id="cv-general" tabindex="-1" data-section-title="{{ general.title | escape }}">
+        <h1 id="cv-title">Curriculum vitae</h1>
+        <p class="cv-name"><span class="sr-only">Full Name, </span>{% if name_field %}{{ name_field.value }}{% else %}{{ site.first_name }} {{ site.last_name }}{% endif %}</p>
+        {% if general %}
+          <h2 class="sr-only">{{ general.title }}</h2>
+          <dl class="contact-strip">
+            {% for field in general.contents %}
+              {% unless field.name == 'Full Name' %}
+                <div>
+                  <dt>{{ field.name }}</dt>
+                  <dd>
+                    {% case field.name %}
+                      {% when 'Email' %}<a href="mailto:{{ field.value | encode_email }}">{{ field.value }}</a>
+                      {% when 'Phone' %}
+                        {% assign digits = field.value | regex_replace: '[^+0-9]', '' %}
+                        {% if digits.size == 10 %}{% assign digits = digits | prepend: '+1' %}{% endif %}
+                        <a href="tel:{{ digits }}">{{ field.value }}</a>
+                      {% else %}{{ field.value }}
+                    {% endcase %}
+                  </dd>
+                </div>
+              {% endunless %}
+            {% endfor %}
+          </dl>
+        {% endif %}
+        {{ content }}
+      </header>
+      {% for entry in site.data.cv %}
+        {% unless entry == general %}
+          {% assign anchor = entry.title | slugify | prepend: 'cv-' %}
+          <section class="cv-group" id="{{ anchor }}" data-section-title="{{ entry.title | escape }}" tabindex="-1" aria-labelledby="{{ anchor }}-title">
+            <h2 id="{{ anchor }}-title">{{ entry.title }}</h2>
+            {% if entry.type == 'time_table' %}
+              <ul>
+                {% for item in entry.contents %}
+                  <li class="cv-entry">
+                    <div class="cv-date">{{ item.year }}{% if item.location %}<br>{{ item.location }}{% endif %}</div>
+                    <div>
+                      <h3>{{ item.title }}</h3>
+                      {% if item.institution %}<p>{{ item.institution }}</p>{% endif %}
+                      {% if item.department %}<p>{{ item.department }}</p>{% endif %}
+                      {% if item.maindescription %}<p>{{ item.maindescription }}</p>{% endif %}
+                      {% assign detail_lists = 'description,items' | split: ',' %}
+                      {% for field in detail_lists %}
+                        {% if item[field] %}
+                        <ul>{% for detail in item[field] %}
+                          <li>{% if detail.contents %}{{ detail.title }}<ul>{% for line in detail.contents %}<li>{{ line }}</li>{% endfor %}</ul>{% else %}{{ detail }}{% endif %}</li>
+                        {% endfor %}</ul>
+                        {% endif %}
+                      {% endfor %}
+                      {% for link in item.linkitems %}{% if link.link %}<a href="{{ link.link | escape }}">{{ link.linkname | default: 'doc' }}</a>{% endif %}{% endfor %}
+                    </div>
+                  </li>
+                {% endfor %}
+              </ul>
+            {% elsif entry.type == 'map' %}{% include cv/map.liquid %}
+            {% elsif entry.type == 'list' %}{% include cv/list.liquid %}
+            {% elsif entry.type == 'list_groups' %}{% include cv/list_groups.liquid %}
+            {% elsif entry.type == 'nested_list' %}{% include cv/nested_list.liquid %}
+            {% else %}{{ entry.contents }}{% endif %}
+          </section>
+        {% endunless %}
+      {% endfor %}
+    </article>
+  </div>
+</section>

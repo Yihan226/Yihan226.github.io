@@ -1,0 +1,11 @@
+<svg class="icon icon-{{ include.name }}" aria-hidden="true" focusable="false" width="{{ include.size | default: 18 }}" height="{{ include.size | default: 18 }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+  {% case include.name %}
+    {% when 'search' %}<circle cx="10.5" cy="10.5" r="6.3"/><path d="m15.3 15.3 4.8 4.8"/>
+    {% when 'arrow' %}<path d="M6.5 17.5 17.5 6.5m-9 0h9v9"/>
+    {% when 'print' %}<path d="M7 9V3.5h10V9M7 17H4v-7.5h16V17h-3M7 14h10v6.5H7zM16.5 12h.5"/>
+    {% when 'close' %}<path d="m6 6 12 12M18 6 6 18"/>
+    {% when 'expand' %}<path d="M13.5 5H19v5.5M19 5l-6.5 6.5M10.5 19H5v-5.5M5 19l6.5-6.5"/>
+    {% when 'sun' %}<circle cx="12" cy="12" r="3.8"/><path d="M12 2v2.2m0 15.6V22M2 12h2.2m15.6 0H22M4.9 4.9l1.6 1.6m11 11 1.6 1.6m0-14.2-1.6 1.6m-11 11-1.6 1.6"/>
+    {% when 'moon' %}<path d="M19.8 15.1A8 8 0 0 1 8.9 4.2a8.1 8.1 0 1 0 10.9 10.9Z"/>
+  {% endcase %}
+</svg>

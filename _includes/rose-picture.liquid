@@ -1,0 +1,12 @@
+{%- assign source = include.src -%}
+{%- unless source contains '://' -%}{%- assign source = source | relative_url -%}{%- endunless -%}
+<picture>
+  {%- unless include.src contains '://' -%}
+    {%- assign ext = include.src | split: '.' | last | prepend: '.' -%}
+    {%- if site.imagemagick.enabled and site.imagemagick.input_formats contains ext -%}
+      {%- assign stem = source | remove: ext -%}
+      <source type="image/webp" sizes="{{ include.sizes }}" srcset="{% for width in site.imagemagick.widths %}{{ stem }}-{{ width }}.webp {{ width }}w{% unless forloop.last %}, {% endunless %}{% endfor %}">
+    {%- endif -%}
+  {%- endunless -%}
+  <img src="{{ source | escape }}" alt="{{ include.alt | strip_html | escape }}" loading="{{ include.loading | default: 'lazy' }}" decoding="async">
+</picture>

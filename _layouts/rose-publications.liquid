@@ -1,0 +1,33 @@
+---
+layout: rose-section
+---
+<section id="publications" class="publications-view" aria-labelledby="publications-title">
+  <div class="section-shell">
+    <header class="masthead pub-mast">
+      <h1 id="publications-title">{{ page.title | capitalize }}</h1>
+      <span class="rose-cut" aria-hidden="true"></span>
+    </header>
+    {{ content }}
+    <div class="pub-toolbar" hidden>
+      <div class="filter-wrap">
+        {% include rose-icon.liquid name='search' size=17 %}
+        <input type="search" id="pub-filter" placeholder="Filter by title, author, or venue" aria-label="Filter publications by title, author, venue, or year" autocomplete="off">
+        <button type="button" class="clear-filter" id="filter-clear" hidden aria-label="Clear publication filter">{% include rose-icon.liquid name='close' size=14 %}</button>
+      </div>
+      <span class="pub-count" id="pub-count" role="status" aria-live="polite"></span>
+    </div>
+    <div class="year-groups">{% bibliography --template rose-citation %}</div>
+    <div id="pub-empty" class="empty-state" hidden>
+      <p>No publications match your search.</p>
+      <button type="button" class="text-button" id="reset-articles">Clear filter</button>
+    </div>
+  </div>
+</section>
+<dialog id="figure-dialog" class="figure-dialog" aria-labelledby="figure-title">
+  <div class="dialog-top">
+    <h2 id="figure-title">Publication figure</h2>
+    <form method="dialog"><button class="icon-button" aria-label="Close figure">{% include rose-icon.liquid name='close' %}</button></form>
+  </div>
+  <div class="large-figure"><img id="large-figure" alt=""></div>
+  <a id="original-figure" class="text-link" target="_blank" rel="noopener">Open original figure {% include rose-icon.liquid name='arrow' size=13 %}</a>
+</dialog>

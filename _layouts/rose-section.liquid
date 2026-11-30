@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="{{ site.lang | default: 'en' }}">
+  <head>
+    {% include metadata.liquid %}
+    <meta name="color-scheme" content="light dark">
+    <link rel="canonical" href="{{ page.url | replace: 'index.html', '' | absolute_url }}">
+    {% if site.icon != blank %}
+      {% if site.icon.size <= 4 %}
+        <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E{{ site.icon }}%3C/text%3E%3C/svg%3E">
+      {% else %}
+        <link rel="icon" href="{{ site.icon | prepend: '/assets/img/' | relative_url }}">
+      {% endif %}
+    {% endif %}
+    <link rel="stylesheet" href="{{ '/assets/rose-folio/sections.css' | relative_url | bust_file_cache }}">
+    <script defer src="{{ '/assets/rose-folio/sections.js' | relative_url | bust_file_cache }}"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-nav">
+      <div class="nav-inner">
+        <a class="monogram" href="{{ '/' | relative_url }}" aria-label="{{ site.first_name }} {{ site.last_name }}, homepage">
+          <span aria-hidden="true">{{ site.first_name | slice: 0 | downcase }}{{ site.last_name | slice: 0 | downcase }}</span>
+        </a>
+        <nav class="main-nav" aria-label="Site navigation">
+          <a href="{{ '/' | relative_url }}">about</a>
+          {% assign navigation = site.pages | sort: 'nav_order' %}
+          {% for item in navigation %}
+            {% if item.nav and item.autogen == null %}
+              {% assign url = item.permalink | default: item.url %}
+              <a href="{{ url | relative_url }}"
+                {% if page.url == item.url %}aria-current="page"{% endif %}
+                {% case item.layout %}
+                  {% when 'rose-publications' %}data-section="Publications"
+                  {% when 'rose-cv' %}data-section="Curriculum vitae"
+                  {% when 'rose-cats' %}data-section="Cats" aria-label="Cats" title="Cats"
+                {% endcase %}
+              >{{ item.title }}</a>
+            {% endif %}
+          {% endfor %}
+          <span class="nav-actions" hidden>
+            <button class="icon-button search-launch" type="button" aria-label="Search the site" aria-haspopup="dialog">
+              {% include rose-icon.liquid name='search' %}<kbd>ctrl k</kbd>
+            </button>
+            <button class="icon-button theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
+              {% include rose-icon.liquid name='sun' %}{% include rose-icon.liquid name='moon' %}
+            </button>
+          </span>
+        </nav>
+      </div>
+    </header>
+    <main id="main" tabindex="-1">{{ content }}</main>
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <span>© Copyright {{ site.time | date: '%Y' }} {{ site.first_name }} {{ site.last_name }}.</span>
+        <span>{{ site.footer_text }}
+          {% if site.impressum_path %}<a href="{{ site.impressum_path | relative_url }}">Impressum</a>.{% endif %}
+          {% if site.last_updated %}Last updated: {{ site.time | date: '%B %d, %Y' }}.{% endif %}
+        </span>
+      </div>
+    </footer>
+    <dialog id="site-search" class="search-dialog" aria-labelledby="search-label">
+      <div class="dialog-top">
+        <h2 id="search-label">Search</h2>
+        <form method="dialog"><button class="icon-button" aria-label="Close search">{% include rose-icon.liquid name='close' %}</button></form>
+      </div>
+      <div class="dialog-field">
+        {% include rose-icon.liquid name='search' %}
+        <input type="search" aria-label="Search pages, publications, and albums" id="global-query" placeholder="Search pages, papers, or albums" autocomplete="off">
+      </div>
+      <div id="search-results" class="search-results" aria-live="polite"></div>
+    </dialog>
+  </body>
+</html>
