@@ -6,7 +6,7 @@ subtitle: <a href='#home'>Quoniam apud te fons vitae in lumine tuo videbimus lum
 
 profile:
   align: right
-  image: prof_pic.jpg
+  image: profile_stairs.jpg
   image_circular: false # crops the image to make it circular
   more_info: >
     <p>150K Fitzpatrick</p>

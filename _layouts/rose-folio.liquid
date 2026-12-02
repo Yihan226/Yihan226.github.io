@@ -65,7 +65,7 @@
                           {% assign image_stem = profile_src | remove: image_ext | relative_url %}
                           <source type="image/webp" sizes="240px" srcset="{% for width in site.imagemagick.widths %}{{ image_stem }}-{{ width }}.webp {{ width }}w{% unless forloop.last %}, {% endunless %}{% endfor %}">
                         {% endif %}
-                        <img class="portrait" width="800" height="1200" src="{{ profile_src | relative_url }}" alt="{{ site.first_name }} {{ site.last_name }}">
+                        <img class="portrait" width="900" height="1200" src="{{ profile_src | relative_url }}" alt="{{ site.first_name }} {{ site.last_name }}">
                       </picture>
                     </div>
                   {% endif %}

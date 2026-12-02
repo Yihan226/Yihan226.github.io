@@ -148,7 +148,7 @@ input::placeholder { color: var(--muted); opacity: 1; }
 .paper-row.without-figure { grid-template-columns: minmax(0,1fr); }
 .paper-copy { min-width: 0; }
 .venue { color: var(--pink); font: italic 400 20px/1.2 var(--serif); margin-bottom: 4px; }
-.paper-row h3 { font: 400 clamp(23px, 2.25vw, 32px)/1.09 var(--serif); letter-spacing: -.018em; color: var(--ink); text-wrap: pretty; }
+.paper-row h3 { font: 500 clamp(21px, 2vw, 28px)/1.25 var(--sans); letter-spacing: -.012em; color: var(--ink); text-wrap: pretty; }
 .paper-row h3 a { text-decoration: none; }
 .paper-row h3 a:hover { color: var(--pink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .authors { margin-top: 8px; font-size: 13.5px; line-height: 1.55; }
@@ -190,7 +190,7 @@ input::placeholder { color: var(--muted); opacity: 1; }
 .cv-group > ul { display: grid; gap: 14px; }
 .cv-entry { display: grid; grid-template-columns: minmax(88px,17%) minmax(0,1fr); gap: 12px; align-items: baseline; }
 .cv-date { white-space: nowrap; }
-.cv-entry h3 { color: var(--ink); font: 400 clamp(21px,1.8vw,25px)/1.15 var(--serif); letter-spacing: -.012em; }
+.cv-entry h3 { color: var(--ink); font: 500 clamp(20px,1.8vw,24px)/1.25 var(--sans); letter-spacing: -.012em; }
 .cv-entry ul { list-style: disc; margin: 4px 0; padding-left: 1.25em; font-size: 13px; }
 .cv-entry p { color: var(--muted); font: 400 13px/1.44 var(--sans); margin-top: 2px; }
 .album { padding-block: clamp(35px,4.3vw,63px) clamp(45px,7vw,105px); }
@@ -265,7 +265,7 @@ dialog::backdrop { background: rgb(43 27 34 / 64%); }
   .year-groups > ol.bibliography { padding-left: 0; }
   .paper-row { grid-template-columns: minmax(0,1fr) clamp(76px,21vw,112px); padding: 15px 0; gap: 14px; }
   .venue { font-size: 18px; }
-  .paper-row h3 { font-size: 24px; line-height: 1.09; text-wrap: initial; }
+  .paper-row h3 { font-size: 22px; line-height: 1.25; text-wrap: initial; }
   .authors { font-size: 12.5px; line-height: 1.45; margin-top: 6px; }
   .reference { font-size: 10px; }
   .figure { padding: 3px; height: 66px; }
@@ -275,7 +275,7 @@ dialog::backdrop { background: rgb(43 27 34 / 64%); }
   .cv-group ul { gap: 13px; }
   .cv-entry { grid-template-columns: 77px minmax(0,1fr); gap: 8px; }
   .cv-date { font-size: 10.5px; }
-  .cv-entry h3 { font-size: 21px; }
+  .cv-entry h3 { font-size: 20px; }
   .cv-entry p { font-size: 12.5px; }
   .contact-strip { gap: 4px 15px; }
   .album { padding-top: 31px; padding-bottom: 49px; }
@@ -307,7 +307,7 @@ dialog::backdrop { background: rgb(43 27 34 / 64%); }
   .cv-aside { align-items: flex-start; }
   .cv-index { max-width: 180px; }
   .paper-row { gap: 9px; grid-template-columns: minmax(0,1fr) 71px; }
-  .paper-row h3 { font-size: 22px; }
+  .paper-row h3 { font-size: 20px; }
   .pub-count { font-size: 9px; }
 }
 @media(prefers-reduced-motion:reduce) {
