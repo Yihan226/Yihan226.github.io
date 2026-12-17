@@ -75,8 +75,12 @@
       {%- endif -%}
     </div>
     <div class="journal">
+      {%- if entry.preprintyear -%}
+        {{ entry.preprintyear }} · {% include rose-resources.liquid %}
+      {%- else -%}
       {%- if entry.journal -%}<em>{{ entry.journal }}</em>, {% elsif entry.booktitle -%}<em>In {{ entry.booktitle }}</em>, {% endif -%}
       {{ entry.year }}
+      {%- endif -%}
     </div>
   </div>
 </article>

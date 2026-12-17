@@ -75,10 +75,13 @@
     {% endif %}
     {% assign entrytype_text = entrytype | strip_html | strip %}
     {% capture periodical %}{{ entrytype }}{% if entrytype_text != "" and entryyear != "" %}, {% endif %}{{ entrymonth }}{{ entryyear }}{% endcapture %}
-    <div class="reference">
+    <div class="reference{% if entry.preprintyear %} has-resources{% endif %}">
       <span>{{ periodical | strip_html | strip }}</span>
       {% if entry.note %}<span>{{ entry.note }}</span>{% endif %}
       {% if entry.doi %}<a class="doi" href="https://doi.org/{{ entry.doi }}" target="_blank" rel="noopener">DOI {% include rose-icon.liquid name='arrow' size=12 %}</a>{% endif %}
+      {% if entry.preprintyear %}
+        {% include rose-resources.liquid %}
+      {% else %}
       {% assign resources = 'arxiv,html,pdf,code,blog,video,website,poster,slides,supp' | split: ',' %}
       {% for field in resources %}
         {% assign dest = entry[field] %}
@@ -93,6 +96,7 @@
           <a href="{{ dest | escape }}">{{ field | upcase }}</a>
         {% endif %}
       {% endfor %}
+      {% endif %}
     </div>
   </div>
   {% if figure_src %}

@@ -860,3 +860,5 @@ dialog .close {
 .contacts a > i, .contacts a > img, .contacts a > svg { display: none; }
 .photo-wrap picture, .paper-figure picture { display: block; }
 .paper-without-figure { grid-template-columns: 1fr; }
+
+.journal a + a { margin-inline-start: 8px; }

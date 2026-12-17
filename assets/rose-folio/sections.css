@@ -341,3 +341,5 @@ dialog::backdrop { background: rgb(43 27 34 / 64%); }
   .author-tail[hidden] { display: inline !important; }
   .cat-card { box-shadow: none; }
 }
+
+.reference.has-resources a { color: var(--pink); text-underline-offset: 2px; }
