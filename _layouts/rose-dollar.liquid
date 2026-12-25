@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="{{ site.lang | default: 'en' }}">
+  <head>
+    {% include metadata.liquid %}
+    <meta name="theme-color" content="#f9fbfe">
+    <link rel="canonical" href="{{ page.url | absolute_url }}">
+    <link rel="icon" href="{{ '/assets/rose-folio/dollar/bow.svg' | relative_url }}" type="image/svg+xml">
+    <link rel="preload" href="{{ '/assets/rose-folio/fonts/InstrumentSerif-Regular.woff' | relative_url }}" as="font" type="font/woff" crossorigin>
+    <link rel="preload" href="{{ '/assets/rose-folio/fonts/InstrumentSerif-Italic.woff' | relative_url }}" as="font" type="font/woff" crossorigin>
+    <link rel="preload" href="{{ '/assets/rose-folio/fonts/DMSans.woff' | relative_url }}" as="font" type="font/woff" crossorigin>
+    <link rel="stylesheet" href="{{ '/assets/rose-folio/dollar.css' | relative_url | bust_file_cache }}">
+    <script src="{{ '/assets/rose-folio/dollar.js' | relative_url | bust_file_cache }}" defer></script>
+  </head>
+  <body id="top">
+    <a class="skip" href="#diary">Skip to the diary</a>
+    <svg class="sprites" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="paw" viewBox="0 0 40 36">
+        <g fill="currentColor"><ellipse cx="6" cy="16" rx="4.2" ry="6.1" transform="rotate(-22 6 16)"/><ellipse cx="15" cy="8" rx="4.5" ry="6.4" transform="rotate(-9 15 8)"/><ellipse cx="26" cy="8.6" rx="4.4" ry="6.5" transform="rotate(12 26 8.6)"/><ellipse cx="34" cy="17" rx="4" ry="5.9" transform="rotate(27 34 17)"/><path d="M20 16c5.6 0 12 8.2 12 13 0 3.3-2.6 5.1-5.5 5.1-2.7 0-4.1-1.7-6.9-1.7s-4.7 1.4-7 1.4c-3.7 0-5.5-2.5-5.1-5.7C8 23.7 14 16 20 16Z"/></g>
+      </symbol>
+      <symbol id="heart" viewBox="0 0 50 43">
+        <path d="M24 39C19 35-2 16 6 7c6-7 15-1 18 9C32-3 48 0 46 13c-1 8-13 21-22 27Z" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="glint" viewBox="0 0 40 50">
+        <path d="M20 2C19 19 14 22 2 25c14 2 16 7 18 23 2-16 4-21 18-23C24 23 22 19 20 2Z" fill="currentColor"/>
+      </symbol>
+      <symbol id="crown" viewBox="0 0 85 64">
+        <g fill="#fbe7ae" stroke="#b27349" stroke-linecap="round" stroke-width="2.5" stroke-linejoin="round">
+          <path d="M10 16Q25 27 32 32L43 7l10 25 23-15-8 35q-23-5-50 2Z"/>
+          <path d="M17 49q28-7 52-2l-1 10q-23-4-48 2Z"/>
+          <circle cx="9" cy="15" r="4.4"/><circle cx="43" cy="7" r="4.8"/><circle cx="76" cy="16" r="4.4"/>
+          <path d="m43 27 5 8-5 6-5-6Z" fill="#8ab2e0"/>
+        </g>
+      </symbol>
+    </svg>
+    <header class="site-nav">
+      <div class="nav-inner wide">
+        <a class="monogram" href="{{ '/' | relative_url }}" aria-label="Yihan Zhu, homepage"><span>yz</span></a>
+        <nav aria-label="Site navigation">
+          <a href="{{ '/' | relative_url }}">about</a>
+          <a href="{{ '/publications/' | relative_url }}">publications</a>
+          <a href="{{ '/cv/' | relative_url }}">cv</a>
+          <a href="{{ '/cats/' | relative_url }}" aria-label="Cats" title="Cats" aria-current="true">🐈</a>
+          <button class="theme" type="button" aria-label="Switch to dark theme" aria-pressed="false" hidden>
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path class="moon" d="M21 14A9.2 9.2 0 0 1 10 3a9.2 9.2 0 1 0 11 11Z"/><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.6 1.6m12.8 12.8L20 20M4 20l1.6-1.6M18.4 5.6 20 4"/></g>
+            </svg>
+          </button>
+        </nav>
+      </div>
+    </header>
+    <main id="diary">
+      <header class="cover" aria-labelledby="title">
+        <div class="portrait">
+          <div class="dot-paper" aria-hidden="true"></div>
+          {% include dollar-photo.liquid photo=page.photos.portrait cover='true' tape='true' %}
+          <i class="roses" aria-hidden="true"></i>
+          <svg class="sparkle s1" aria-hidden="true">
+            <use href="#glint"></use>
+          </svg>
+          <svg class="sparkle s2" aria-hidden="true">
+            <use href="#glint"></use>
+          </svg>
+        </div>
+        <div class="intro">
+          <p class="breed">British Shorthair <b>·</b> Blue &amp; White</p>
+          <h1 id="title">
+            <span>Dollar’s<img class="bow" src="{{ '/assets/rose-folio/dollar/bow.svg' | relative_url }}" alt="" width="118" height="68"></span>
+            <em>Little Diary</em>
+          </h1>
+          <p class="lead">{{ page.lead | escape }}</p>
+          <div class="about">{{ content }}</div>
+          <nav class="chapters" aria-label="Jump to a part of the diary">
+            <a href="#growing-up">Growing up</a>
+            <svg class="paw" aria-hidden="true">
+              <use href="#paw"></use>
+            </svg>
+            <a href="#lately">Lately</a>
+          </nav>
+        </div>
+      </header>
+      <div class="book">
+        <div class="ornament" aria-hidden="true">
+          <svg class="paw" aria-hidden="true">
+            <use href="#paw"></use>
+          </svg>
+        </div>
+        <section class="story spread rest winter" id="growing-up">
+          <div class="words">
+            <p class="age">My first winter</p>
+            <h2>The warmest <em>spot</em></h2>
+            <p>Mom had a big puffy coat. I had Mom.</p>
+            <svg viewBox="0 0 117 61" class="nightcap" aria-hidden="true">
+              <path d="M39 6C31 9 28 19 33 28S51 44 61 38C54 56 33 56 23 43S18 11 39 6Z" stroke="#aa773a" fill="#ffdf97" stroke-width="1.65" stroke-linejoin="round"/>
+              <path d="M51 21q7 1 12-2l-12 16 14-3m5-18 10-1-9 12 11-2m6-15 7-2-5 9 7-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <use href="#glint" width="9" height="11" x="8" y="6"></use><use href="#glint" width="13" height="16" x="73" y="36"></use>
+            </svg>
+          </div>
+          <div class="gingham">{% include dollar-photo.liquid photo=page.photos.winter tape='true' %}</div>
+        </section>
+        <section class="story snacks terms">
+          <p class="age">Spring &amp; summer 2024</p>
+          <h2>On my <em>terms</em></h2>
+          <div class="comic">
+            {% include dollar-photo.liquid photo=page.photos.cheeks tape='true' %}
+            <svg class="curl" viewBox="0 0 140 80" aria-hidden="true">
+              <g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path stroke-dasharray="5 6" d="M4 48C31 85 102 33 66 16 39 4 42 83 132 32"/><path d="m116 30 17 1-8 15"/></g>
+            </svg>
+            {% include dollar-photo.liquid photo=page.photos.hug detail='rays' %}
+          </div>
+        </section>
+        <section class="story morning autumn">
+          <p class="age">Autumn 2024</p>
+          <h2>My first <em>birthday</em></h2>
+          <p>A whole year old! At thirteen months, Grandma and Grandpa took me out for an autumn walk. I was a little nervous.</p>
+          <div class="strip">
+            {% include dollar-photo.liquid photo=page.photos.birthday %}
+            {% include dollar-photo.liquid photo=page.photos.outing %}
+            {% include dollar-photo.liquid photo=page.photos.walk %}
+          </div>
+        </section>
+        <section class="story spread teeth new-year">
+          <div class="words">
+            <p class="age">Early 2025</p>
+            <h2>A red coat, <em>golden light</em></h2>
+            <p>They dressed me up as a Nian beast for the New Year. I’d gladly trade that outfit for a window seat in the sun.</p>
+          </div>
+          <div class="duet">
+            {% include dollar-photo.liquid photo=page.photos.nian tape='true' %}
+            {% include dollar-photo.liquid photo=page.photos.car %}
+            <svg class="sparkle s1" aria-hidden="true">
+              <use href="#glint"></use>
+            </svg>
+            <svg class="sparkle s2" aria-hidden="true">
+              <use href="#glint"></use>
+            </svg>
+          </div>
+        </section>
+        <section class="story two-pages growing">
+          <div class="young">
+            <p class="age">A year and a half</p>
+            <h2>Who, <em>me?</em></h2>
+            <p>They say I’m cute. What do you think?</p>
+            <div class="duet">
+              {% include dollar-photo.liquid photo=page.photos.cute tape='true' %}
+              {% include dollar-photo.liquid photo=page.photos.nap %}
+            </div>
+          </div>
+          <div class="boss">
+            <p class="age">2025</p>
+            <h2>Call me <em>Kitty Boss</em></h2>
+            <p>I run a very tight ship.</p>
+            {% include dollar-photo.liquid photo=page.photos.boss detail='crown' %}
+          </div>
+        </section>
+        <section class="story spread call">
+          <div class="words">
+            <p class="age">Two years old</p>
+            <h2>Miss <em>you</em></h2>
+            <p>Can you see me? How about now?</p>
+            <svg class="fish" viewBox="0 0 132 68" aria-hidden="true">
+              <g stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8" fill="none">
+               <path d="M97 44Q69 14 40 43L24 33q4 11 0 23l16-11Q65 70 97 44Z" fill="#c4dff580"/>
+               <path d="M75 32q-12 10-3 23M54 42q-12-13 2-4M63 44q-10 15-13 4m43-18a3 3 0 1 1 .1 0M107 18a5 5 0 1 1 .1 0M96 6a1.5 1.5 0 1 1 .1 0M15 40l-7-2m6 10-11 2"/>
+              </g><circle fill="currentColor" cx="83" cy="42" r="2.3"/>
+            </svg>
+          </div>
+          <div class="duet">
+            {% include dollar-photo.liquid photo=page.photos.call tape='true' %}
+            {% include dollar-photo.liquid photo=page.photos.fish %}
+          </div>
+        </section>
+        <section class="story spread teeth summer" id="lately">
+          <div class="words">
+            <p class="age">Summer 2026</p>
+            <h2>Two and <em>a half</em></h2>
+            <p>First the cushion, then the cool stairs. I kept an eye on Mom from both.</p>
+          </div>
+          <div class="duet">
+            {% include dollar-photo.liquid photo=page.photos.cushion -%}
+            {%- include dollar-photo.liquid photo=page.photos.stairs tape='true' %}
+          </div>
+        </section>
+        <section class="story snacks last-page">
+          <p class="age">2026</p>
+          <h2>First a bite, <em>then a sniff</em></h2>
+          <div class="comic">
+            {% include dollar-photo.liquid photo=page.photos.treat tape='true' %}
+            <svg class="curl" viewBox="0 0 140 80" aria-hidden="true">
+              <g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path stroke-dasharray="5 6" d="M4 48C31 85 102 33 66 16 39 4 42 83 132 32"/><path d="m116 30 17 1-8 15"/></g>
+            </svg>
+            {% include dollar-photo.liquid photo=page.photos.flowers detail='roses' %}
+          </div>
+          <p>And then back to my spot beside you.</p>
+          <svg class="heart" aria-hidden="true">
+            <use href="#heart"></use>
+          </svg>
+        </section>
+        <div class="endpaper">
+          <a class="sister" href="{{ '/projects/2_project/' | relative_url }}">
+            <img
+              width="1100"
+              height="501"
+              loading="lazy"
+              src="{{ '/assets/rose-folio/art/dollar-million-watercolor.webp' | relative_url }}"
+              alt="Watercolor of Dollar and Million surrounded by roses."
+            >
+            <span>Meet my sister, <em>Million</em></span>
+          </a>
+        </div>
+      </div>
+    </main>
+    <footer class="wide">
+      <a href="{{ '/cats/' | relative_url }}">Back to cats</a
+      ><span
+        >© {{ site.time | date: '%Y' }}
+        {{ site.first_name }}
+        {{ site.last_name -}}</span
+      ><a href="#top">Back to top</a>
+    </footer>
+    <dialog id="viewer" aria-label="Photo viewer">
+      <div class="stage">
+        <button type="button" class="close" aria-label="Close photo" autofocus>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m5 5 14 14M19 5 5 19"/>
+          </svg>
+        </button>
+        <div class="light-image"><img alt="" id="enlarged"></div>
+        <div class="controls">
+          <button type="button" class="prev" aria-label="Previous photo">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m16 4-8 8 8 8"/>
+            </svg>
+          </button>
+          <div role="status" aria-atomic="true"><span id="caption"></span><span id="counter"></span></div>
+          <button type="button" class="next" aria-label="Next photo">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m8 4 8 8-8 8"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </dialog>
+  </body>
+</html>

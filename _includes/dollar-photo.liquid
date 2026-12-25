@@ -1,0 +1,31 @@
+{%- assign photo = include.photo -%}
+{%- assign photo_url = photo.src | relative_url -%}
+<a class="photo{% if include.cover %} cover-photo{% endif %}" href="{{ photo_url | escape }}" data-caption="{{ photo.caption | escape }}">
+  {% if include.tape %}<i class="tape" aria-hidden="true"></i>{% endif %}
+  {%- capture picture -%}
+    <img src="{{ photo_url | escape }}" width="{{ photo.width }}" height="{{ photo.height }}" {% if include.cover %}fetchpriority="high"{% else %}loading="lazy"{% endif %} alt="{{ photo.alt | escape }}">
+  {%- endcapture -%}
+  {% if photo.upright %}
+    <picture class="upright">{{ picture }}</picture>
+  {% else %}
+    {{ picture }}
+  {% endif %}
+  {% if photo.label -%}
+    <span>{{ photo.label }}</span>
+  {%- endif %}
+  {% if include.cover %}
+    <svg class="signature" aria-hidden="true">
+      <use href="#paw"></use>
+    </svg>
+  {% elsif include.detail == 'rays' %}
+    <svg class="rays" viewBox="0 0 63 65" aria-hidden="true">
+      <path d="M4 29 9 5m11 34L42 9M30 53l28-12" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+    </svg>
+  {% elsif include.detail == 'crown' %}
+    <svg class="crown" aria-hidden="true">
+      <use href="#crown"></use>
+    </svg>
+  {% elsif include.detail == 'roses' %}
+    <i class="roses" aria-hidden="true"></i>
+  {% endif %}
+</a>
