@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 118 68" fill="none">
+<defs>
+ <linearGradient id="satin" x1=".2" y1=".02" x2=".6" y2=".95">
+  <stop stop-color="#d1e9ff"/><stop offset=".24" stop-color="#a3c5ed"/><stop offset=".52" stop-color="#83aeda"/><stop offset=".83" stop-color="#a7cbf2"/><stop offset="1" stop-color="#628fc1"/>
+ </linearGradient>
+ <g id="wing" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M54 26C44 19 20 3 10 5 2 6 5 21 6 32 7 47 2 60 10 62s34-12 44-22Z" fill="url(#satin)" stroke="#3e6693" stroke-width="2.4"/>
+  <path d="M49 31C38 31 29 22 16 24c15 3 24 13 33 12-12 1-19 3-26 12 17-7 21-5 28-9Z" fill="#4b7eb6" opacity=".65"/>
+  <path d="M45 24C29 14 13 6 11 11s1 19 0 29-3 19 3 17 23-9 31-15" stroke="#f3f8ff" stroke-width="1.65" stroke-dasharray="3 4"/>
+  <path d="M22 19c7-2 20 8 26 9m-22 23 17-8" stroke="#5487bb" stroke-width="1.35"/>
+ </g>
+</defs>
+<use href="#wing"/><use href="#wing" transform="translate(118 1) scale(-1 1)"/>
+<path d="M47 23q12-6 24 0l-2 21q-9 4-20 0Z" fill="url(#satin)" stroke="#3e6693" stroke-width="2.6"/>
+<circle cx="59" cy="33.5" r="6.3" stroke="#95621a" stroke-width="1.8" fill="#f5cd7b"/>
+<path d="M56 32q.7-2 3-2" stroke="#fff5cf" stroke-width="2.3" stroke-linecap="round"/>
+</svg>
