@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="{{ site.lang | default: 'en' }}">
+<head>
+  {% include metadata.liquid %}
+  <meta name="theme-color" content="#fffcfa">
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  <link rel="icon" href="{{ '/assets/rose-folio/million/bow.svg' | relative_url }}" type="image/svg+xml">
+  <link rel="preload" href="{{ '/assets/rose-folio/fonts/InstrumentSerif-Regular.woff' | relative_url }}" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="{{ '/assets/rose-folio/fonts/InstrumentSerif-Italic.woff' | relative_url }}" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="{{ '/assets/rose-folio/fonts/DMSans.woff' | relative_url }}" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="{{ '/assets/rose-folio/million.css' | relative_url | bust_file_cache }}">
+  <script src="{{ '/assets/rose-folio/million.js' | relative_url | bust_file_cache }}" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#diary">Skip to the diary</a>
+<svg class="sprites" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="paw" viewBox="0 0 40 36">
+    <g fill="currentColor"><ellipse cx="6" cy="16" rx="4.2" ry="6.1" transform="rotate(-22 6 16)"/><ellipse cx="15" cy="8" rx="4.5" ry="6.4" transform="rotate(-9 15 8)"/><ellipse cx="26" cy="8.6" rx="4.4" ry="6.5" transform="rotate(12 26 8.6)"/><ellipse cx="34" cy="17" rx="4" ry="5.9" transform="rotate(27 34 17)"/><path d="M20 16c5.6 0 12 8.2 12 13 0 3.3-2.6 5.1-5.5 5.1-2.7 0-4.1-1.7-6.9-1.7s-4.7 1.4-7 1.4c-3.7 0-5.5-2.5-5.1-5.7C8 23.7 14 16 20 16Z"/></g>
+  </symbol>
+  <symbol id="heart" viewBox="0 0 50 43">
+    <path d="M24 39C19 35-2 16 6 7c6-7 15-1 18 9C32-3 48 0 46 13c-1 8-13 21-22 27Z" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="glint" viewBox="0 0 40 50">
+    <path d="M20 2C19 19 14 22 2 25c14 2 16 7 18 23 2-16 4-21 18-23C24 23 22 19 20 2Z" fill="currentColor"/>
+  </symbol>
+  <symbol id="crown" viewBox="0 0 85 64">
+    <g fill="#fbe7ae" stroke="#b27349" stroke-linecap="round" stroke-width="2.5" stroke-linejoin="round">
+      <path d="M10 16Q25 27 32 32L43 7l10 25 23-15-8 35q-23-5-50 2Z"/>
+      <path d="M17 49q28-7 52-2l-1 10q-23-4-48 2Z"/>
+      <circle cx="9" cy="15" r="4.4"/><circle cx="43" cy="7" r="4.8"/><circle cx="76" cy="16" r="4.4"/>
+      <path d="m43 27 5 8-5 6-5-6Z" fill="#e79599"/>
+    </g>
+  </symbol>
+  <symbol id="signature" viewBox="0 0 50 43"><use href="#heart"></use></symbol>
+  <symbol id="envelope" viewBox="0 0 70 95">
+    <g stroke-linejoin="round" stroke="#a33e48" stroke-width="2">
+      <rect x="6" y="4" width="57" height="85" rx="4" fill="#d65a57"/>
+      <path d="M7 10c6 25 53 24 55 0" fill="#ea7263" stroke="#f7ca83" stroke-width="2.5"/>
+      <circle cx="35" cy="28" r="6.8" fill="#ffda8a"/>
+      <path d="M13 80h43" stroke="#f8d49c"/>
+    </g>
+    <use href="#paw" width="25" height="23" x="22" y="46" color="#ffe0a8"></use>
+  </symbol>
+  <symbol id="biscuit" viewBox="0 0 80 80">
+    <g stroke="#aa6c45" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <path fill="#edbb7b" d="M46 9C22 4 5 21 7 44c2 19 19 31 37 29 17-2 31-17 29-36-8 3-15-2-15-9-9 1-14-5-12-12Q43 14 46 9Z"/>
+    </g>
+    <g fill="#906047"><circle cx="32" cy="24" r="4"/><circle cx="19" cy="42" r="4"/><circle cx="40" cy="41" r="5"/><circle cx="56" cy="54" r="4"/><circle cx="32" cy="59" r="3.5"/><circle cx="64" cy="21" r="2.5"/><circle cx="72" cy="29" r="1.9"/></g>
+  </symbol>
+  <symbol id="rays" viewBox="0 0 63 65"><path d="M4 29 9 5m11 34L42 9M30 53l28-12" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></symbol>
+</svg>
+<header class="site-nav">
+  <div class="nav-inner wide">
+    <a class="monogram" href="{{ '/' | relative_url }}" aria-label="Yihan Zhu, homepage"><span>yz</span></a>
+    <nav aria-label="Site navigation">
+      <a href="{{ '/' | relative_url }}">about</a>
+      <a href="{{ '/publications/' | relative_url }}">publications</a>
+      <a href="{{ '/cv/' | relative_url }}">cv</a>
+      <a href="{{ '/cats/' | relative_url }}" aria-label="Cats" title="Cats" aria-current="true">🐈</a>
+      <button class="theme" type="button" aria-label="Switch to dark theme" aria-pressed="false" hidden>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path class="moon" d="M21 14A9.2 9.2 0 0 1 10 3a9.2 9.2 0 1 0 11 11Z"/><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.6 1.6m12.8 12.8L20 20M4 20l1.6-1.6M18.4 5.6 20 4"/></g></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+<main id="diary">
+  <header class="cover" aria-labelledby="title">
+    <div class="portrait">
+      <div class="dot-paper" aria-hidden="true"></div>
+      {% include diary-photo.liquid photo=page.photos.portrait cover='true' tape='true' decoration='signature' %}
+      <i class="roses" aria-hidden="true"></i>
+    </div>
+    <div class="intro">
+      <p class="breed" title="{{ page.description | escape }}">British Shorthair <b>·</b> Silver Point</p>
+      <h1 id="title"><span>Million’s<img class="bow" src="{{ '/assets/rose-folio/million/bow.svg' | relative_url }}" alt="" width="94" height="84"></span> <em>Little Diary</em></h1>
+      <p class="lead">{{ page.lead | escape }}</p>
+      <div class="about">{{ content }}</div>
+      <nav class="chapters" aria-label="Jump to a part of the diary">
+        <a href="#growing-up">Growing up</a><svg aria-hidden="true"><use href="#paw"></use></svg><a href="#lately">Lately</a>
+      </nav>
+    </div>
+  </header>
+  <div class="book">
+    <div class="ornament" aria-hidden="true"><svg><use href="#paw"></use></svg></div>
+    <section id="growing-up" class="story spread baby">
+      <div class="words">
+        <p class="age">6 months</p>
+        <h2>When I was <em>little</em></h2>
+        <p>I had a lot to say about that feather.</p>
+        <svg class="yarn" viewBox="0 0 190 66" aria-hidden="true">
+          <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M5 53c22 3 18-24 34-20s-6 23 10 24c15 2 23-41 42-38s-6 16-8 11c-7-15 21-7 43-8"/>
+          <path d="M119 22q20-11 48 17" stroke-dasharray="3 4"/>
+          <path d="M130 24q3-15 15-17c-5 6-5 7-5 8 4-5 17-11 31-6l-9 4q14 0 23 9c-13 2-20 10-33 9l4 4q-14-1-26-11Z" fill="#eec1cb"/><path d="M120 23q13 2 46-5m-14 3 8-5m-13 6 8 4"/>
+          </g>
+        </svg>
+      </div>
+      <div class="duet">
+        {% include diary-photo.liquid photo=page.photos.meow tape='true' %}
+        {% include diary-photo.liquid photo=page.photos.feather %}
+        <svg class="sparkle s1" aria-hidden="true"><use href="#glint"></use></svg><svg class="sparkle s2" aria-hidden="true"><use href="#glint"></use></svg>
+      </div>
+    </section>
+    <section class="story morning">
+      <p class="age">12 months</p>
+      <h2>My morning <em>duties</em></h2>
+      <p>Sometimes I worry Mom will sleep all day.</p>
+      <div class="strip">
+        {% include diary-photo.liquid photo=page.photos.peek label='true' %}
+        {% include diary-photo.liquid photo=page.photos.nose label='true' %}
+        {% include diary-photo.liquid photo=page.photos.awake label='true' %}
+      </div>
+    </section>
+    <div class="story two-pages">
+      <section class="princess">
+        <p class="age">14 months</p>
+        <h2>Mom says I’m a <em>princess</em></h2>
+        <div class="duet">
+          {% include diary-photo.liquid photo=page.photos.pink %}
+          {% include diary-photo.liquid photo=page.photos.throne decoration='crown' %}
+        </div>
+      </section>
+      <section class="holiday">
+        <h2>Happy <em>New Year!</em></h2>
+        {% include diary-photo.liquid photo=page.photos.holiday tape='true' decoration='envelope' %}
+      </section>
+    </div>
+    <section class="story spread teeth">
+      <div class="words">
+        <p class="age">20 months</p>
+        <h2>Tiny teeth, <em>big attitude</em></h2>
+        <p>That pineapple never stood a chance.</p>
+        <svg class="tiger" viewBox="0 0 100 90" aria-hidden="true">
+          <g stroke="#77483f" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8">
+            <path fill="#efb96d" d="M17 36C-1 13 25 0 35 22q15-5 30 0C80 0 101 18 84 36c18 29-9 43-34 43S0 66 17 36Z"/>
+            <path d="M18 25q2-7 8-3m49 0q6-4 8 3" stroke="#ca7f60" fill="none" stroke-width="5"/>
+            <path d="m41 22 3 7m7-8v11m10-10-3 7M14 46l9 4m-10 6 9 1m64-11-9 4m10 6-9 1" stroke-width="4"/>
+            <path d="M29 45q3-6 9-3m25 0q5-3 9 3" fill="none"/><path d="M34 52q14 12 31 0-4 19-16 20-11-1-15-20Z" fill="#9e5554"/>
+            <path d="m35 54 7 3-3 7Zm29 0-7 3 4 7Z" fill="#fffdf2" stroke-width="1.1"/><path d="M46 45h8l-4 4Z" fill="#77483f"/>
+          </g>
+        </svg>
+      </div>
+      <div class="duet">
+        {% include diary-photo.liquid photo=page.photos.catch %}
+        {% include diary-photo.liquid photo=page.photos.bite tape='true' %}
+      </div>
+    </section>
+    <section id="lately" class="story snacks">
+      <h2>Did someone say <em>snacks?</em></h2>
+      <p>I heard a bag open from three rooms away.</p>
+      <div class="comic">
+        {% include diary-photo.liquid photo=page.photos.snacks decoration='biscuit' %}
+        <svg class="curl" viewBox="0 0 140 80" aria-hidden="true">
+          <g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path stroke-dasharray="5 6" d="M4 48C31 85 102 33 66 16 39 4 42 83 132 32"/><path d="m116 30 17 1-8 15"/></g>
+        </svg>
+        {% include diary-photo.liquid photo=page.photos.eyes decoration='rays' %}
+      </div>
+    </section>
+    <section class="story spread rest">
+      <div class="words">
+        <svg class="crown" aria-hidden="true"><use href="#crown"></use></svg>
+        <h2>Princess <em>off duty.</em></h2>
+        <p>Being a princess is exhausting.</p>
+      </div>
+      <div class="gingham">
+        {% include diary-photo.liquid photo=page.photos.pajamas tape='true' %}
+      </div>
+    </section>
+    <section class="story together">
+      <h2>Always <em>by your side.</em></h2>
+      <div class="final-print">
+        {% include diary-photo.liquid photo=page.photos.together tape='true' %}
+        <i class="roses" aria-hidden="true"></i>
+      </div>
+      <p>Of all the places in the world, my favorite is next to you.</p>
+      <svg class="heart" aria-hidden="true"><use href="#heart"></use></svg>
+    </section>
+    <div class="endpaper">
+      <a class="brother" href="{{ '/projects/1_project/' | relative_url }}">
+        <img width="1100" height="501" loading="lazy" src="{{ '/assets/rose-folio/art/dollar-million-watercolor.webp' | relative_url }}" alt="Watercolor of Dollar and Million surrounded by roses.">
+        <span>Meet my brother, <em>Dollar</em></span>
+      </a>
+    </div>
+  </div>
+  {% if site.giscus and page.giscus_comments %}{% include giscus.liquid %}{% endif %}
+</main>
+<footer class="wide"><a href="{{ '/cats/' | relative_url }}">Back to cats</a><span>© {{ site.time | date: '%Y' }} {{ site.first_name }} {{ site.last_name }}</span><a href="#top">Back to top</a></footer>
+<dialog id="viewer" aria-label="Photo viewer">
+  <div class="stage">
+    <button type="button" class="close" aria-label="Close photo" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+    <div class="light-image"><img alt="" id="enlarged"></div>
+    <div class="controls">
+      <button type="button" class="prev" aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m16 4-8 8 8 8"/></svg></button>
+      <div role="status" aria-atomic="true"><span id="caption"></span><span id="counter"></span></div>
+      <button type="button" class="next" aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 4 8 8-8 8"/></svg></button>
+    </div>
+  </div>
+</dialog>
+</body>
+</html>

@@ -1,0 +1,27 @@
+{%- assign photo = include.photo -%}
+{%- assign source = photo.src | relative_url -%}
+{%- assign fullsize = source -%}
+{%- assign ext = source | split: '.' | last | prepend: '.' -%}
+{%- assign responsive = false -%}
+{%- if site.imagemagick.enabled and site.imagemagick.input_formats contains ext -%}
+  {%- assign responsive = true -%}
+  {%- assign stem = source | remove: ext -%}
+  {%- assign largest = site.imagemagick.widths | last -%}
+  {%- capture fullsize -%}{{ stem }}-{{ largest }}.webp{%- endcapture -%}
+{%- endif -%}
+<a class="photo{% if include.cover %} cover-photo{% endif %}" href="{{ fullsize | escape }}" data-caption="{{ photo.caption | escape }}">
+  {% if include.tape %}<i class="tape" aria-hidden="true"></i>{% endif %}
+  <img
+    src="{{ source | escape }}"
+    {% if responsive %}
+      srcset="{% for w in site.imagemagick.widths %}{{ stem }}-{{ w }}.webp {{ w }}w{% unless forloop.last %}, {% endunless %}{% endfor %}"
+      sizes="(max-width: 720px) 74vw, 360px"
+    {% endif %}
+    {% if include.cover %}fetchpriority="high"{% else %}loading="lazy"{% endif %}
+    width="{{ photo.width }}" height="{{ photo.height }}" alt="{{ photo.alt | escape }}"
+  >
+  {% if include.label %}<span>{{ photo.caption | escape }}</span>{% endif %}
+  {% if include.decoration %}
+    <svg class="{{ include.decoration }}" aria-hidden="true"><use href="#{{ include.decoration }}"></use></svg>
+  {% endif %}
+</a>
