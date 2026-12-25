@@ -5,7 +5,7 @@ description: British Shorthair Black Silver Shaded Point (ns 11 33)
 img: assets/img/m1.jpg
 importance: 2
 category: cat
-giscus_comments: true
+giscus_comments: false
 lead: A little princess with big blue eyes and an even bigger love for cuddles.
 photos:
   portrait:
