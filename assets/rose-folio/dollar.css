@@ -355,7 +355,7 @@ footer {
 h1,
 h2,
 .sister {
-  font: 400 clamp(5.5rem, 9.1vw, 7.85rem)/0.94 var(--serif);
+  font: 400 clamp(5.5rem, 9.1vw, 7.85rem) / 0.94 var(--serif);
   color: var(--ink);
   letter-spacing: -0.045em;
 }
@@ -562,7 +562,7 @@ em {
   box-shadow: none;
   color: #fff4eb;
   padding: 0;
-  font: italic clamp(1.3rem, 2.15vw, 1.9rem)/1.13 var(--serif);
+  font: italic clamp(1.3rem, 2.15vw, 1.9rem) / 1.13 var(--serif);
   transform: none;
 }
 .strip .photo:focus-visible {
@@ -1249,7 +1249,7 @@ html:has(dialog[open]) {
 .terms .photo span {
   display: block;
   padding: 0.48em 0.02em 0.58em;
-  font: 400 clamp(1.45rem, 2.65vw, 2rem)/1.15 var(--serif);
+  font: 400 clamp(1.45rem, 2.65vw, 2rem) / 1.15 var(--serif);
   color: #223c58;
   letter-spacing: -0.015em;
 }
@@ -1364,7 +1364,7 @@ html:has(dialog[open]) {
   margin-bottom: 62px;
 }
 .last-page p:not(.age) {
-  font: italic clamp(1.7rem, 2.8vw, 2.3rem)/1.25 var(--serif);
+  font: italic clamp(1.7rem, 2.8vw, 2.3rem) / 1.25 var(--serif);
   color: var(--blue);
   text-wrap: balance;
 }
